@@ -1,8 +1,10 @@
 from typing import TypedDict
 from langgraph.graph import START,END,StateGraph
+from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 
 load_dotenv()
+
 
 class writer_checker(TypedDict):
     draft : str
