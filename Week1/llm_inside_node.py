@@ -22,7 +22,7 @@ def writer(state):
     feedback = state["feedback"]
     tries = state["tries"]
 
-    prompt =f"you act as a professional trip planner and make a perfect plan for us using {query}"
+    prompt =f"You are a professional trip planner.Make a plan for: {query}Do not ask me any questions. Make your own assumptions.Write Day 1, Day 2, Day 3, with a time for each activity.Under 250 words. Costs in rupees."
 
     if feedback:
         prompt = prompt + "Fix these problems: " + feedback
@@ -32,9 +32,9 @@ def writer(state):
 def checker(state):
     draft = state["draft"]
     tries = state["tries"]
+    query = state["query"]
 
-    prompt = f"Judge this trip plan. Start your reply with ONE word: approved or revise. Then give a short reason. Plan: " + draft
-
+    prompt = f"You are a senior travel reviewer. The traveller asked: {query}. Judge this trip plan: {draft}. Say revise if the plan asks questions, if the total is over the budget, if the totals do not add up, or if a day has no times. Start your reply with ONE word: approved or revise. Then give a short reason under 40 words."
     reply = llm.invoke(prompt)
     text = reply.content
 
@@ -70,5 +70,5 @@ graph.add_edge("write","check")
 graph.add_conditional_edges("check",router)
 
 app = graph.compile()
-result = app.invoke({"query":"plan 3 days plan to mumbai","tries":0,"feedback":"","draft":"","verdict":""})
+result = app.invoke({"query": "plan 3 days plan to mumbai, budget 15000 rupees","tries":0,"feedback":"","draft":"","verdict":""})
 print(result)
